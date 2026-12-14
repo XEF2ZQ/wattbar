@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="648" viewBox="0 0 960 648">
+<rect width="960" height="648" fill="#ffffff"/>
+<rect x="0.5" y="0.5" width="959" height="647" fill="none" stroke="#c8c8c8"/>
+<text x="480.0" y="36.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="21" fill="#262626" text-anchor="middle" font-weight="normal" >How long one battery read takes</text>
+<text x="480.0" y="60.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >The longer ago the last read was, the longer the next one waits. Its CPU time stays about the same</text>
+<line x1="150.0" y1="84" x2="150.0" y2="524" stroke="#dcdcdc"/>
+<text x="150.0" y="540.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >0</text>
+<line x1="244.3" y1="84" x2="244.3" y2="524" stroke="#dcdcdc"/>
+<text x="244.3" y="540.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >100</text>
+<line x1="338.6" y1="84" x2="338.6" y2="524" stroke="#dcdcdc"/>
+<text x="338.6" y="540.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >200</text>
+<line x1="432.9" y1="84" x2="432.9" y2="524" stroke="#dcdcdc"/>
+<text x="432.9" y="540.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >300</text>
+<line x1="527.1" y1="84" x2="527.1" y2="524" stroke="#dcdcdc"/>
+<text x="527.1" y="540.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >400</text>
+<line x1="621.4" y1="84" x2="621.4" y2="524" stroke="#dcdcdc"/>
+<text x="621.4" y="540.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >500</text>
+<line x1="715.7" y1="84" x2="715.7" y2="524" stroke="#dcdcdc"/>
+<text x="715.7" y="540.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >600</text>
+<line x1="810.0" y1="84" x2="810.0" y2="524" stroke="#dcdcdc"/>
+<text x="810.0" y="540.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >700</text>
+<text x="480.0" y="558.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >microseconds</text>
+<text x="138.0" y="112.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >back to back</text>
+<rect x="150" y="92" width="25.4" height="15" fill="#C0504D"/>
+<rect x="177.4" y="92" width="40.0" height="15" fill="#ffffff"/>
+<text x="180.4" y="103.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >27 µs</text>
+<rect x="150" y="109" width="12.3" height="15" fill="#4F81BD"/>
+<rect x="164.3" y="109" width="40.0" height="15" fill="#ffffff"/>
+<text x="167.3" y="120.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >13 µs</text>
+<text x="138.0" y="160.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >5 ms apart</text>
+<rect x="150" y="140" width="132.8" height="15" fill="#C0504D"/>
+<rect x="284.8" y="140" width="46.4" height="15" fill="#ffffff"/>
+<text x="287.8" y="151.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >141 µs</text>
+<rect x="150" y="157" width="73.2" height="15" fill="#4F81BD"/>
+<rect x="225.2" y="157" width="40.0" height="15" fill="#ffffff"/>
+<text x="228.2" y="168.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >78 µs</text>
+<text x="138.0" y="208.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >10 ms apart</text>
+<rect x="150" y="188" width="117.4" height="15" fill="#C0504D"/>
+<rect x="269.4" y="188" width="46.4" height="15" fill="#ffffff"/>
+<text x="272.4" y="199.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >124 µs</text>
+<rect x="150" y="205" width="64.2" height="15" fill="#4F81BD"/>
+<rect x="216.2" y="205" width="40.0" height="15" fill="#ffffff"/>
+<text x="219.2" y="216.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >68 µs</text>
+<text x="138.0" y="256.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >20 ms apart</text>
+<rect x="150" y="236" width="126.1" height="15" fill="#C0504D"/>
+<rect x="278.1" y="236" width="46.4" height="15" fill="#ffffff"/>
+<text x="281.1" y="247.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >134 µs</text>
+<rect x="150" y="253" width="73.2" height="15" fill="#4F81BD"/>
+<rect x="225.2" y="253" width="40.0" height="15" fill="#ffffff"/>
+<text x="228.2" y="264.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >78 µs</text>
+<text x="138.0" y="304.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >50 ms apart</text>
+<rect x="150" y="284" width="139.7" height="15" fill="#C0504D"/>
+<rect x="291.7" y="284" width="46.4" height="15" fill="#ffffff"/>
+<text x="294.7" y="295.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >148 µs</text>
+<rect x="150" y="301" width="70.4" height="15" fill="#4F81BD"/>
+<rect x="222.4" y="301" width="40.0" height="15" fill="#ffffff"/>
+<text x="225.4" y="312.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >75 µs</text>
+<text x="138.0" y="352.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >100 ms apart</text>
+<rect x="150" y="332" width="189.7" height="15" fill="#C0504D"/>
+<rect x="341.7" y="332" width="46.4" height="15" fill="#ffffff"/>
+<text x="344.7" y="343.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >201 µs</text>
+<rect x="150" y="349" width="76.1" height="15" fill="#4F81BD"/>
+<rect x="228.1" y="349" width="40.0" height="15" fill="#ffffff"/>
+<text x="231.1" y="360.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >81 µs</text>
+<text x="138.0" y="400.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >200 ms apart</text>
+<rect x="150" y="380" width="164.2" height="15" fill="#C0504D"/>
+<rect x="316.2" y="380" width="46.4" height="15" fill="#ffffff"/>
+<text x="319.2" y="391.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >174 µs</text>
+<rect x="150" y="397" width="78.9" height="15" fill="#4F81BD"/>
+<rect x="230.9" y="397" width="40.0" height="15" fill="#ffffff"/>
+<text x="233.9" y="408.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >84 µs</text>
+<text x="138.0" y="448.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >500 ms apart</text>
+<rect x="150" y="428" width="499.6" height="15" fill="#C0504D"/>
+<rect x="651.6" y="428" width="46.4" height="15" fill="#ffffff"/>
+<text x="654.6" y="439.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >530 µs</text>
+<rect x="150" y="445" width="76.5" height="15" fill="#4F81BD"/>
+<rect x="228.5" y="445" width="40.0" height="15" fill="#ffffff"/>
+<text x="231.5" y="456.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >81 µs</text>
+<text x="138.0" y="496.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >1000 ms apart</text>
+<rect x="150" y="476" width="634.4" height="15" fill="#C0504D"/>
+<rect x="786.4" y="476" width="46.4" height="15" fill="#ffffff"/>
+<text x="789.4" y="487.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >673 µs</text>
+<rect x="150" y="493" width="75.6" height="15" fill="#4F81BD"/>
+<rect x="227.6" y="493" width="40.0" height="15" fill="#ffffff"/>
+<text x="230.6" y="504.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >80 µs</text>
+<line x1="150" y1="84" x2="150" y2="524" stroke="#8a8a8a"/>
+<rect x="150" y="570" width="12" height="12" fill="#C0504D"/>
+<text x="170.0" y="580.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#262626" text-anchor="start" font-weight="normal" >time until the answer arrives (median)</text>
+<rect x="150" y="592" width="12" height="12" fill="#4F81BD"/>
+<text x="170.0" y="602.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#262626" text-anchor="start" font-weight="normal" >CPU time used by the reading thread (mean)</text>
+<text x="480.0" y="634.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >On battery · median of 60 reads (20 for the last two rows) · 1,000 µs = 1 ms</text>
+</svg>

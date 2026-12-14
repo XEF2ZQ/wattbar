@@ -1,0 +1,4 @@
+TSC 2.00 GHz
+scalar 4-sum + /400 : 2.21 TSC ticks = 1.11 ns per average
+SSE hadd x2 + shift : 2.63 TSC ticks = 1.32 ns per average
+battery read (IOCTL), back to back, charger plugged in : 22.5 us wall, 15861 thread cycles each

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4d4d4d"/></marker></defs>
+<rect width="960" height="500" fill="#ffffff"/>
+<rect x="0.5" y="0.5" width="959" height="499" fill="none" stroke="#c8c8c8"/>
+<text x="480.0" y="36.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="21" fill="#262626" text-anchor="middle" font-weight="normal" >How one number reaches your taskbar</text>
+<text x="480.0" y="60.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >Top: the path of a reading. Bottom: the only things that wake wattbar</text>
+<rect x="34" y="96" width="188" height="96" rx="8" fill="#eef3fa" stroke="#4F81BD" stroke-width="1.6"/>
+<text x="128.0" y="126.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="16" fill="#262626" text-anchor="middle" font-weight="700" >Battery</text>
+<text x="128.0" y="150.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >its firmware measures</text>
+<text x="128.0" y="168.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >current and voltage</text>
+<rect x="268" y="96" width="188" height="96" rx="8" fill="#eef3fa" stroke="#4F81BD" stroke-width="1.6"/>
+<text x="362.0" y="126.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="16" fill="#262626" text-anchor="middle" font-weight="700" >Battery driver</text>
+<text x="362.0" y="150.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >part of Windows</text>
+<text x="362.0" y="168.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >Rate = −6746 mW</text>
+<rect x="502" y="96" width="188" height="96" rx="8" fill="#fbeeee" stroke="#C0504D" stroke-width="1.6"/>
+<text x="596.0" y="126.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="16" fill="#262626" text-anchor="middle" font-weight="700" >wattbar.exe</text>
+<text x="596.0" y="150.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >average, round,</text>
+<text x="596.0" y="168.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >draw “6.7w”</text>
+<rect x="736" y="96" width="188" height="96" rx="8" fill="#eef3fa" stroke="#4F81BD" stroke-width="1.6"/>
+<text x="830.0" y="126.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="16" fill="#262626" text-anchor="middle" font-weight="700" >DWM</text>
+<text x="830.0" y="150.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >Windows compositor:</text>
+<text x="830.0" y="168.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >blends it on the GPU</text>
+<line x1="226" y1="144.0" x2="264" y2="144.0" stroke="#4d4d4d" stroke-width="2" marker-end="url(#a)"/>
+<line x1="460" y1="144.0" x2="498" y2="144.0" stroke="#4d4d4d" stroke-width="2" marker-end="url(#a)"/>
+<line x1="694" y1="144.0" x2="732" y2="144.0" stroke="#4d4d4d" stroke-width="2" marker-end="url(#a)"/>
+<line x1="830.0" y1="196" x2="830.0" y2="222" stroke="#4d4d4d" stroke-width="2" marker-end="url(#a)"/>
+<rect x="676" y="226" width="248" height="36" rx="4" fill="#23233a"/>
+<text x="692.0" y="249.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="14" fill="#ffffff" text-anchor="start" font-weight="600" >6.7w</text>
+<path d="M744 247 l5 -5 l5 5" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+<rect x="774" y="238" width="19" height="11" rx="2" fill="none" stroke="#ffffff" stroke-width="1.4"/>
+<rect x="776" y="240" width="9" height="7" fill="#ffffff"/>
+<text x="816.0" y="249.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#ffffff" text-anchor="start" font-weight="normal" >10:21 PM</text>
+<rect x="34" y="300" width="892" height="158" rx="8" fill="#fafafa" stroke="#c8c8c8"/>
+<text x="54.0" y="328.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13.5" fill="#262626" text-anchor="start" font-weight="600" >One thread, asleep in MsgWaitForMultipleObjectsEx(…, INFINITE, …) until Windows reports one of these:</text>
+<circle cx="59" cy="356" r="4.5" fill="#C0504D"/>
+<text x="72.0" y="360.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#262626" text-anchor="start" font-weight="600" >a battery answer</text>
+<text x="72.0" y="377.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#6b6b6b" text-anchor="start" font-weight="normal" >default: the driver has a new status</text>
+<circle cx="349" cy="356" r="4.5" fill="#C0504D"/>
+<text x="362.0" y="360.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#262626" text-anchor="start" font-weight="600" >the 1-second timer</text>
+<text x="362.0" y="377.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#6b6b6b" text-anchor="start" font-weight="normal" >avg mode only, and only on battery</text>
+<circle cx="639" cy="356" r="4.5" fill="#C0504D"/>
+<text x="652.0" y="360.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#262626" text-anchor="start" font-weight="600" >charger or display changed</text>
+<text x="652.0" y="377.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#6b6b6b" text-anchor="start" font-weight="normal" >start or stop reading</text>
+<circle cx="59" cy="406" r="4.5" fill="#C0504D"/>
+<text x="72.0" y="410.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#262626" text-anchor="start" font-weight="600" >the tray area moved</text>
+<text x="72.0" y="427.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#6b6b6b" text-anchor="start" font-weight="normal" >keep the number next to it</text>
+<circle cx="349" cy="406" r="4.5" fill="#C0504D"/>
+<text x="362.0" y="410.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#262626" text-anchor="start" font-weight="600" >theme or resolution changed</text>
+<text x="362.0" y="427.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#6b6b6b" text-anchor="start" font-weight="normal" >pick the colour and size again</text>
+<circle cx="639" cy="406" r="4.5" fill="#C0504D"/>
+<text x="652.0" y="410.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#262626" text-anchor="start" font-weight="600" >Explorer restarted</text>
+<text x="652.0" y="427.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#6b6b6b" text-anchor="start" font-weight="normal" >create the window again</text>
+<text x="480.0" y="486.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >wattbar starts one thread, and no Windows service</text>
+</svg>

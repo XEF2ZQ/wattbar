@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="367" viewBox="0 0 960 367">
+<rect width="960" height="367" fill="#ffffff"/>
+<rect x="0.5" y="0.5" width="959" height="366" fill="none" stroke="#c8c8c8"/>
+<text x="480.0" y="36.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="21" fill="#262626" text-anchor="middle" font-weight="normal" >The smallest change each power meter can see</text>
+<text x="480.0" y="60.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >Twice the standard error in the control test, where nothing at all was running</text>
+<line x1="220.0" y1="84" x2="220.0" y2="287" stroke="#dcdcdc"/>
+<text x="220.0" y="303.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >0</text>
+<line x1="367.5" y1="84" x2="367.5" y2="287" stroke="#dcdcdc"/>
+<text x="367.5" y="303.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >50</text>
+<line x1="515.0" y1="84" x2="515.0" y2="287" stroke="#dcdcdc"/>
+<text x="515.0" y="303.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >100</text>
+<line x1="662.5" y1="84" x2="662.5" y2="287" stroke="#dcdcdc"/>
+<text x="662.5" y="303.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >150</text>
+<line x1="810.0" y1="84" x2="810.0" y2="287" stroke="#dcdcdc"/>
+<text x="810.0" y="303.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >200</text>
+<text x="515.0" y="321.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >milliwatts (shorter is better)</text>
+<line x1="367.5" y1="84" x2="367.5" y2="287" stroke="#4d4d4d" stroke-dasharray="4 3"/>
+<text x="367.5" y="80.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >0.05 W limit</text>
+<text x="208.0" y="99.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >GPU meter</text>
+<text x="208.0" y="113.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="end" font-weight="normal" >“GPU Power”</text>
+<rect x="220" y="92" width="39.5" height="15" fill="#4F81BD"/>
+<rect x="261.5" y="92" width="40.0" height="15" fill="#ffffff"/>
+<text x="264.5" y="103.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >13 mW</text>
+<rect x="301.5" y="92" width="92" height="15" fill="#ffffff"/>
+<text x="304.5" y="103.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#1e7b34" text-anchor="start" font-weight="600" >can see 0.05 W</text>
+<text x="208.0" y="138.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >Package meter</text>
+<text x="208.0" y="152.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="end" font-weight="normal" >“RAPL_Package0_PKG”</text>
+<rect x="220" y="131" width="207.1" height="15" fill="#4F81BD"/>
+<rect x="429.1" y="131" width="40.0" height="15" fill="#ffffff"/>
+<text x="432.1" y="142.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >70 mW</text>
+<rect x="469.1" y="131" width="68" height="15" fill="#ffffff"/>
+<text x="472.1" y="142.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#b3261e" text-anchor="start" font-weight="600" >too coarse</text>
+<text x="208.0" y="177.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >CPU meter</text>
+<text x="208.0" y="191.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="end" font-weight="normal" >“CPU Power”</text>
+<rect x="220" y="170" width="265.5" height="15" fill="#4F81BD"/>
+<rect x="487.5" y="170" width="40.0" height="15" fill="#ffffff"/>
+<text x="490.5" y="181.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >90 mW</text>
+<rect x="527.5" y="170" width="68" height="15" fill="#ffffff"/>
+<text x="530.5" y="181.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#b3261e" text-anchor="start" font-weight="600" >too coarse</text>
+<text x="208.0" y="216.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >Socket meter</text>
+<text x="208.0" y="230.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="end" font-weight="normal" >“Socket Power”</text>
+<rect x="220" y="209" width="450.2" height="15" fill="#4F81BD"/>
+<rect x="672.2" y="209" width="46.4" height="15" fill="#ffffff"/>
+<text x="675.2" y="220.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >153 mW</text>
+<rect x="718.6" y="209" width="68" height="15" fill="#ffffff"/>
+<text x="721.6" y="220.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#b3261e" text-anchor="start" font-weight="600" >too coarse</text>
+<text x="208.0" y="255.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >System meter</text>
+<text x="208.0" y="269.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="end" font-weight="normal" >“System Power”</text>
+<rect x="220" y="248" width="505.0" height="15" fill="#4F81BD"/>
+<rect x="727.0" y="248" width="46.4" height="15" fill="#ffffff"/>
+<text x="730.0" y="259.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >171 mW</text>
+<rect x="773.4" y="248" width="68" height="15" fill="#ffffff"/>
+<text x="776.4" y="259.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#b3261e" text-anchor="start" font-weight="600" >too coarse</text>
+<line x1="220" y1="84" x2="220" y2="287" stroke="#8a8a8a"/>
+<text x="480.0" y="353.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >A change smaller than its bar cannot be told apart from noise in a 12-pair test</text>
+</svg>

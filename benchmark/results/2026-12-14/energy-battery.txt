@@ -1,0 +1,32 @@
+mode=null period=1000ms block=12s pairs=10 power=battery tsc=1.996GHz
+.+.+.+.+.+.+.+.+.+.+.
+events 0.000/s
+energy                     off W           delta mW         per event mJ
+Socket Power               4.827     -55.7 +-  34.7
+Apu Power                  4.827     -55.7 +-  34.7
+System Power               3.801     -32.9 +-  73.4
+GPU Power                  0.520     +58.8 +-  54.4
+CPU Power                  0.316      -2.4 +-  23.6
+RAPL_Package0_PKG          3.094     +94.0 +- 192.1
+CPU time                off ms/s         delta ms/s         per event ms
+self                       0.704    -0.003 +- 0.029
+dwm                       37.114    -0.853 +- 5.029
+system                    83.636    +0.067 +- 7.127
+all                      627.704   +73.926 +-96.428
+
+mode=repaint period=3000ms block=12s pairs=10 power=battery tsc=1.996GHz
+.+.+.+.+.+.+.+.+.+.+.
+events 0.283/s
+energy                     off W           delta mW         per event mJ
+Socket Power               4.985     -74.1 +-  59.6    -261.487 +-210.224
+Apu Power                  4.985     -74.1 +-  59.6    -261.487 +-210.224
+System Power               4.172    -257.9 +- 146.7    -910.469 +-517.978
+GPU Power                  0.450     -74.6 +-  48.8    -263.218 +-172.130
+CPU Power                  0.442     -67.9 +-  44.5    -239.748 +-157.085
+RAPL_Package0_PKG          3.712    -413.3 +- 218.5   -1458.911 +-771.305
+CPU time                off ms/s         delta ms/s         per event ms
+self                       0.691    +0.203 +- 0.054      +0.718 +- 0.192
+dwm                       52.686    -4.933 +- 5.803     -17.413 +-20.485
+system                   113.057   -16.737 +- 8.623     -59.078 +-30.436
+all                     1013.025  -198.576 +-106.066    -700.923 +-374.385
+

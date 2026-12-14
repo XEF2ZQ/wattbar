@@ -1,0 +1,62 @@
+# probe sources  power=battery  energy_saver=0
+       0 ms  cached   -7706 mW
+       0 ms  driver   -7706 mW  19817 mWh
+     980 ms  driver   -7695 mW  19817 mWh
+    1094 ms  cached   -7695 mW
+    2069 ms  driver   -7601 mW  19817 mWh
+    2181 ms  cached   -7601 mW
+    3171 ms  driver   -7690 mW  19817 mWh
+    3284 ms  cached   -7690 mW
+    4179 ms  driver   -7774 mW  19817 mWh
+    4292 ms  cached   -7774 mW
+    5184 ms  driver   -7903 mW  19817 mWh
+    5294 ms  cached   -7903 mW
+    6192 ms  driver   -7919 mW  19801 mWh
+    6305 ms  cached   -7919 mW
+    7213 ms  driver   -7921 mW  19801 mWh
+    7325 ms  cached   -7921 mW
+    8227 ms  driver   -7926 mW  19801 mWh
+    8340 ms  cached   -7926 mW
+    9249 ms  driver   -7982 mW  19801 mWh
+    9366 ms  cached   -7982 mW
+   11469 ms  driver   -7939 mW  19785 mWh
+   11583 ms  cached   -7939 mW
+   12475 ms  driver   -7889 mW  19785 mWh
+   12580 ms  cached   -7889 mW
+   13480 ms  driver   -7895 mW  19785 mWh
+   13597 ms  cached   -7895 mW
+   14481 ms  driver   -7850 mW  19785 mWh
+   14595 ms  cached   -7850 mW
+   15505 ms  driver   -7829 mW  19785 mWh
+   15606 ms  cached   -7829 mW
+   16514 ms  driver   -7772 mW  19785 mWh
+   16627 ms  cached   -7772 mW
+   17540 ms  driver   -7800 mW  19769 mWh
+   17650 ms  cached   -7800 mW
+   18554 ms  driver   -7803 mW  19769 mWh
+   18666 ms  cached   -7803 mW
+   19569 ms  driver   -7890 mW  19769 mWh
+   19683 ms  cached   -7890 mW
+   20675 ms  cached   -7921 mW
+   20675 ms  driver   -7921 mW  19769 mWh
+   21677 ms  cached   -7915 mW
+   21677 ms  driver   -7915 mW  19769 mWh
+   22683 ms  cached   -7902 mW
+   22683 ms  driver   -7902 mW  19769 mWh
+   23671 ms  driver   -7881 mW  19753 mWh
+   23785 ms  cached   -7881 mW
+   24764 ms  cached   -7806 mW
+   24765 ms  driver   -7806 mW  19753 mWh
+   25780 ms  cached   -7795 mW
+   25780 ms  driver   -7795 mW  19753 mWh
+   26783 ms  cached   -7897 mW
+   26783 ms  driver   -7897 mW  19753 mWh
+   27803 ms  cached   -7869 mW
+   27803 ms  driver   -7869 mW  19753 mWh
+   28710 ms  driver   -7884 mW  19753 mWh
+   28823 ms  cached   -7884 mW
+   29730 ms  driver   -7878 mW  19737 mWh
+   29841 ms  cached   -7878 mW
+samples 269
+cached: 29 new values, 14.3 us per call
+driver: 29 new values, 314.0 us per call

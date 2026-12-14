@@ -1,0 +1,15 @@
+# probe wait  power=battery  energy_saver=0
+wait  0: ok=1 after   493 ms  capacity 19737 -> 19737 mWh  state 2 -> 2  rate -7878 -> -7890 mW
+wait  1: ok=1 after  1007 ms  capacity 19737 -> 19737 mWh  state 2 -> 2  rate -7890 -> -7948 mW
+wait  2: ok=1 after  2000 ms  capacity 19737 -> 19737 mWh  state 2 -> 2  rate -7948 -> -7926 mW
+wait  3: ok=1 after  2003 ms  capacity 19737 -> 19737 mWh  state 2 -> 2  rate -7926 -> -8011 mW
+wait  4: ok=1 after  1001 ms  capacity 19737 -> 19721 mWh  state 2 -> 2  rate -8011 -> -7945 mW
+wait  5: ok=1 after  1008 ms  capacity 19721 -> 19721 mWh  state 2 -> 2  rate -7945 -> -7891 mW
+wait  6: ok=1 after  1019 ms  capacity 19721 -> 19721 mWh  state 2 -> 2  rate -7891 -> -7900 mW
+wait  7: ok=1 after  1006 ms  capacity 19721 -> 19721 mWh  state 2 -> 2  rate -7900 -> -7878 mW
+wait  8: ok=1 after   996 ms  capacity 19721 -> 19721 mWh  state 2 -> 2  rate -7878 -> -7887 mW
+wait  9: ok=1 after   704 ms  capacity 19721 -> 19721 mWh  state 2 -> 2  rate -7887 -> -7882 mW
+wait 10: ok=1 after  1317 ms  capacity 19721 -> 19705 mWh  state 2 -> 2  rate -7882 -> -7922 mW
+wait 11: ok=1 after  1005 ms  capacity 19705 -> 19705 mWh  state 2 -> 2  rate -7922 -> -7896 mW
+wait 12: ok=1 after  2001 ms  capacity 19705 -> 19705 mWh  state 2 -> 2  rate -7896 -> -7979 mW
+wait 13: ok=1 after  1408 ms  capacity 19705 -> 19705 mWh  state 2 -> 2  rate -7979 -> -8082 mW

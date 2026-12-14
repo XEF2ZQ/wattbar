@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="406" viewBox="0 0 960 406">
+<rect width="960" height="406" fill="#ffffff"/>
+<rect x="0.5" y="0.5" width="959" height="405" fill="none" stroke="#c8c8c8"/>
+<text x="480.0" y="36.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="21" fill="#262626" text-anchor="middle" font-weight="normal" >Redraws show up on the GPU meter</text>
+<text x="480.0" y="60.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >Extra GPU power while one kind of work runs. Reads and wakeups are CPU work, so they should show nothing here</text>
+<line x1="220.0" y1="84" x2="220.0" y2="326" stroke="#dcdcdc"/>
+<text x="220.0" y="342.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >0</text>
+<line x1="318.3" y1="84" x2="318.3" y2="326" stroke="#dcdcdc"/>
+<text x="318.3" y="342.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >50</text>
+<line x1="416.7" y1="84" x2="416.7" y2="326" stroke="#dcdcdc"/>
+<text x="416.7" y="342.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >100</text>
+<line x1="515.0" y1="84" x2="515.0" y2="326" stroke="#dcdcdc"/>
+<text x="515.0" y="342.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >150</text>
+<line x1="613.3" y1="84" x2="613.3" y2="326" stroke="#dcdcdc"/>
+<text x="613.3" y="342.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >200</text>
+<line x1="711.7" y1="84" x2="711.7" y2="326" stroke="#dcdcdc"/>
+<text x="711.7" y="342.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >250</text>
+<line x1="810.0" y1="84" x2="810.0" y2="326" stroke="#dcdcdc"/>
+<text x="810.0" y="342.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >300</text>
+<text x="515.0" y="360.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >extra milliwatts</text>
+<line x1="318.3" y1="84" x2="318.3" y2="326" stroke="#4d4d4d" stroke-dasharray="4 3"/>
+<text x="318.3" y="80.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >0.05 W limit</text>
+<text x="208.0" y="99.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >Nothing (control)</text>
+<text x="208.0" y="113.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="end" font-weight="normal" >shows the noise</text>
+<rect x="220" y="92" width="0.2" height="15" fill="#C0504D"/>
+<rect x="222.2" y="92" width="91.2" height="15" fill="#ffffff"/>
+<text x="225.2" y="103.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >+0.1 ± 6.7 mW</text>
+<text x="208.0" y="138.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >Battery read</text>
+<text x="208.0" y="152.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="end" font-weight="normal" >50 per second</text>
+<rect x="220" y="131" width="0.0" height="15" fill="#C0504D"/>
+<rect x="222.0" y="131" width="91.2" height="15" fill="#ffffff"/>
+<text x="225.0" y="142.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >−4.1 ± 3.1 mW</text>
+<rect x="313.2" y="131" width="92" height="15" fill="#ffffff"/>
+<text x="316.2" y="142.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="start" font-weight="600" >≈ within noise</text>
+<text x="208.0" y="177.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >Empty wakeup</text>
+<text x="208.0" y="191.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="end" font-weight="normal" >50 per second</text>
+<rect x="220" y="170" width="0.0" height="15" fill="#C0504D"/>
+<rect x="222.0" y="170" width="91.2" height="15" fill="#ffffff"/>
+<text x="225.0" y="181.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >−0.5 ± 1.8 mW</text>
+<rect x="313.2" y="170" width="92" height="15" fill="#ffffff"/>
+<text x="316.2" y="181.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="start" font-weight="600" >≈ within noise</text>
+<text x="208.0" y="216.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >Redraw</text>
+<text x="208.0" y="230.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="end" font-weight="normal" >one every 3 seconds</text>
+<rect x="220" y="209" width="44.2" height="15" fill="#C0504D"/>
+<rect x="266.2" y="209" width="97.6" height="15" fill="#ffffff"/>
+<text x="269.2" y="220.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >+22.5 ± 5.3 mW</text>
+<rect x="363.9" y="209" width="98" height="15" fill="#ffffff"/>
+<text x="366.9" y="220.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#b3261e" text-anchor="start" font-weight="600" >▲ measured cost</text>
+<text x="208.0" y="255.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >Redraw</text>
+<text x="208.0" y="269.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="end" font-weight="normal" >1 per second</text>
+<rect x="220" y="248" width="30.3" height="15" fill="#C0504D"/>
+<rect x="252.3" y="248" width="97.6" height="15" fill="#ffffff"/>
+<text x="255.3" y="259.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >+15.4 ± 6.0 mW</text>
+<rect x="349.9" y="248" width="98" height="15" fill="#ffffff"/>
+<text x="352.9" y="259.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#b3261e" text-anchor="start" font-weight="600" >▲ measured cost</text>
+<text x="208.0" y="294.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >Redraw</text>
+<text x="208.0" y="308.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="end" font-weight="normal" >10 per second</text>
+<rect x="220" y="287" width="475.5" height="15" fill="#C0504D"/>
+<rect x="697.5" y="287" width="104.0" height="15" fill="#ffffff"/>
+<text x="700.5" y="298.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >+241.8 ± 6.6 mW</text>
+<rect x="801.5" y="287" width="98" height="15" fill="#ffffff"/>
+<text x="804.5" y="298.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#b3261e" text-anchor="start" font-weight="600" >▲ measured cost</text>
+<line x1="220" y1="84" x2="220" y2="326" stroke="#8a8a8a"/>
+<text x="480.0" y="392.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >Charger plugged in · 12 ON/OFF block pairs per row · ± = standard error · “measured” = more than twice the standard error</text>
+</svg>

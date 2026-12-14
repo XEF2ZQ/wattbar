@@ -1,0 +1,12 @@
+what,value,unit
+mode,avg,
+power,battery,
+uptime,5.77,hours
+cpu_time_since_start,3.98,seconds
+sample_length,60.00,seconds
+cpu_time_in_sample,30.16,milliseconds
+context_switches_in_sample,733,
+working_set,10116,KB
+private_memory,2232,KB
+threads,4,
+battery_full_charge,72434,mWh

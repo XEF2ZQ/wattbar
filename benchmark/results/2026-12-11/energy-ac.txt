@@ -1,0 +1,78 @@
+# Charger plugged in. Earlier version of ../../ebench.c: its mode "paint" is today's "repaint".
+==== null (A/A noise floor) ====
+mode=null period=20ms blocks=10s pairs=12 power=AC dwm-cycles=no
+.+.+.+.+.+.+.+.+.+.+.+.+.
+events 0.00/s   DWM frames/s off 0.1 on 0.1   own cycles/event 0   dwm cycles/s off 0 on 0
+channel                    off W      delta mW     per event mJ
+Socket Power               7.223   +93.7 +-76.3
+Apu Power                  7.223   +93.7 +-76.3
+System Power               6.682   +49.2 +-85.6
+GPU Power                  0.064    +0.1 +- 6.7
+CPU Power                  0.756   +47.4 +-45.0
+RAPL_Package0_PKG          7.109   +33.9 +-35.1
+==== read 50 Hz ====
+mode=read period=20ms blocks=10s pairs=12 power=AC dwm-cycles=no
+.+.+.+.+.+.+.+.+.+.+.+.+.
+events 49.86/s   DWM frames/s off 0.1 on 0.1   own cycles/event 95712   dwm cycles/s off 0 on 0
+channel                    off W      delta mW     per event mJ
+Socket Power               8.099   -66.5 +-84.4    -1.333 +-1.694
+Apu Power                  8.099   -66.5 +-84.4    -1.333 +-1.694
+System Power               8.897  -181.4 +-121.1    -3.638 +-2.429
+GPU Power                  0.015    -4.1 +- 3.1    -0.083 +-0.062
+CPU Power                  1.829   -34.9 +-75.8    -0.700 +-1.521
+RAPL_Package0_PKG          7.901    -1.6 +-65.6    -0.032 +-1.316
+==== paint 10 Hz ====
+mode=paint period=100ms blocks=10s pairs=12 power=AC dwm-cycles=no
+.+.+.+.+.+.+.+.+.+.+.+.+.
+events 9.93/s   DWM frames/s off 0.1 on 0.1   own cycles/event 429194   dwm cycles/s off 0 on 0
+channel                    off W      delta mW     per event mJ
+Socket Power               7.664   -65.3 +-87.3    -6.579 +-8.790
+Apu Power                  7.664   -65.3 +-87.3    -6.579 +-8.790
+System Power               7.860  -242.2 +-247.3   -24.378 +-24.895
+GPU Power                  0.005    -0.2 +- 2.1    -0.024 +-0.210
+CPU Power                  1.392  -160.9 +-131.6   -16.199 +-13.251
+RAPL_Package0_PKG          7.513   -86.7 +-92.2    -8.730 +-9.279
+==== wake 50 Hz ====
+mode=wake period=20ms blocks=10s pairs=12 power=AC dwm-cycles=no
+.+.+.+.+.+.+.+.+.+.+.+.+.
+events 49.93/s   DWM frames/s off 0.1 on 0.1   own cycles/event 143257   dwm cycles/s off 0 on 0
+channel                    off W      delta mW     per event mJ
+Socket Power               5.118   -44.7 +-247.6    -0.895 +-4.958
+Apu Power                  5.118   -44.7 +-247.6    -0.895 +-4.958
+System Power               4.239  +104.0 +-176.4    +2.082 +-3.533
+GPU Power                  0.004    -0.5 +- 1.8    -0.010 +-0.035
+CPU Power                  0.469   -10.2 +-23.5    -0.205 +-0.471
+RAPL_Package0_PKG          6.554   +44.6 +-37.1    +0.892 +-0.743
+==== paint visible 10 Hz ====
+mode=paint period=100ms blocks=10s pairs=12 power=AC dwm-cycles=no
+.+.+.+.+.+.+.+.+.+.+.+.+.
+events 9.96/s   DWM frames/s off 0.1 on 0.1   own cycles/event 952776   dwm cycles/s off 0 on 0
+channel                    off W      delta mW     per event mJ
+Socket Power               7.293   +54.9 +-70.8    +5.518 +-7.107
+Apu Power                  7.293   +54.9 +-70.8    +5.518 +-7.107
+System Power               6.634  +376.9 +-197.9   +37.856 +-19.874
+GPU Power                  0.079  +241.8 +- 6.6   +24.288 +-0.661
+CPU Power                  0.793   +64.1 +-40.2    +6.443 +-4.042
+RAPL_Package0_PKG          7.016   +58.4 +-30.4    +5.868 +-3.052
+==== paint visible 1 Hz ====
+mode=paint period=1000ms blocks=10s pairs=12 power=AC dwm-cycles=no
+.+.+.+.+.+.+.+.+.+.+.+.+.
+events 0.94/s   DWM frames/s off 0.1 on 0.1   own cycles/event 1204167   dwm cycles/s off 0 on 0
+channel                    off W      delta mW     per event mJ
+Socket Power               8.180  -560.1 +-341.2   -595.144 +-362.528
+Apu Power                  8.180  -560.1 +-341.2   -595.144 +-362.528
+System Power               8.256  -646.7 +-571.8   -687.162 +-607.530
+GPU Power                  0.062   +15.4 +- 6.0   +16.371 +-6.352
+CPU Power                  1.813  -620.8 +-401.4   -659.580 +-426.499
+RAPL_Package0_PKG          7.940  -521.4 +-357.0   -553.968 +-379.347
+==== paint visible every 3 s ====
+mode=paint period=3000ms blocks=15s pairs=12 power=AC dwm-cycles=no
+.+.+.+.+.+.+.+.+.+.+.+.+.
+events 0.31/s   DWM frames/s off 0.1 on 0.1   own cycles/event 1599060   dwm cycles/s off 0 on 0
+channel                    off W      delta mW     per event mJ
+Socket Power               7.116    +8.3 +-76.2   +26.580 +-244.961
+Apu Power                  7.116    +8.3 +-76.2   +26.580 +-244.961
+System Power               6.187   +79.1 +-78.1   +254.463 +-250.960
+GPU Power                  0.010   +22.5 +- 5.3   +72.422 +-17.029
+CPU Power                  0.662   +49.1 +-31.5   +157.878 +-101.269
+RAPL_Package0_PKG          6.948   +46.8 +-25.1   +150.342 +-80.655

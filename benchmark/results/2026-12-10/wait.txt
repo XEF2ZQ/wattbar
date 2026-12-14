@@ -1,0 +1,10 @@
+battery[0] \\?\acpi#pnp0c0a#1#{72631e54-78a4-11d0-bcf7-00aa00b7b32a}
+tag=3
+wait #0: ok=0 err=997 res=1 err2=0 after 4618 ms  rate=-7022 cap=48125
+wait #1: ok=0 err=997 res=1 err2=0 after 702 ms  rate=-7027 cap=48125
+wait #2: ok=0 err=997 res=1 err2=0 after 6297 ms  rate=-6863 cap=48109
+wait #3: ok=0 err=997 res=1 err2=0 after 1744 ms  rate=-6872 cap=48109
+wait #4: ok=0 err=997 res=1 err2=0 after 3260 ms  rate=-6811 cap=48093
+wait #5: ok=0 err=997 res=1 err2=0 after 4776 ms  rate=-6837 cap=48093
+wait #6: ok=0 err=997 res=1 err2=0 after 2220 ms  rate=-6803 cap=48077
+wait #7: ok=0 err=997 res=1 err2=0 after 5813 ms  rate=-6746 cap=48077
