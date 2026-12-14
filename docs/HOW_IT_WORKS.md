@@ -144,7 +144,7 @@ Two details are worth learning from:
 
 <p align="center"><img src="charts/4-timeline.svg" width="100%" alt="Readings once per second and the stepped average shown by wattbar"></p>
 
-> **Should this use special CPU instructions?** We tried. Adding 4 numbers and dividing takes **1.1 nanoseconds** in plain C. A version with SSE instructions took 1.3 ns, because it has to move the numbers around first. One battery read takes about half a million times longer than either. **Measure before you optimise, and optimise the part that takes the time.**
+> **Should this use special CPU instructions?** We tried. Adding 4 numbers and dividing takes **1.1 nanoseconds** in plain C. A version with SSE instructions took 1.3 ns, probably because it has to move the numbers around first. One battery read takes about half a million times longer than either. **Measure before you optimise, and optimise the part that takes the time.**
 
 ---
 

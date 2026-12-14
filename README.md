@@ -149,7 +149,7 @@ The question was: **does showing the number cost more than 0.05 W?** A tool that
 - **So the cheapest redraw is the one you skip**, and that is why the 0.2 W rule exists.
 - **Reading the battery did not show up on any meter,** even at 50 reads per second. Reading is CPU work, so the meter to look at is the whole-chip one: −1.6 ± 65.6 mW. wattbar reads 50 times less often.
 
-### 2. The 0.2 W rule skips up to half of the redraws
+### 2. The 0.2 W rule skips 22 to 57 % of the redraws
 
 <p align="center"><img src="docs/charts/3-redraw-limiter.svg" width="100%" alt="Redraws in 39 seconds with and without the 0.2 W rule: 10 vs 23, 6 vs 9, 7 vs 9"></p>
 
@@ -232,7 +232,7 @@ Good first experiments. After each one, run `.\wattbar.exe quit`, then `.\build.
 
 - **Tested on one laptop:** ASUS ROG Zephyrus G16 (GA605WI), Ryzen AI 9 HX 370, Radeon 890M, Windows 11 build 26300, at 100 % scaling.
 - **The energy tests ran with the charger plugged in.** A repeat on battery was too noisy to use, because the laptop was busy with other programs. Those results are [published too](benchmark/results).
-- **Not tested yet:** restarting Explorer, switching to the light theme, changing the display scaling, the pause while the display is off, and the fixed-rate mode (`wattbar.exe 2`). The code is written to handle all of them, but nobody has watched it do so.
+- **Not tested yet:** restarting Explorer, hiding in full screen, moving aside for new tray icons, switching to the light theme, changing the display scaling, the pause while the display is off, and the fixed-rate mode (`wattbar.exe 2`). The code is written to handle all of them, but nobody has watched it do so.
 - **Only the first battery is read,** and only the main taskbar shows the number.
 - **It is not an official taskbar feature.** Windows 11 has no supported way to add text there. wattbar finds the taskbar by its internal window names, and a Windows update could change those.
 - **Memory can grow.** It used 1 MB shortly after starting and 10 MB about six hours later. By then Windows had loaded its accessibility libraries into the program, which is the likely reason.
@@ -250,7 +250,7 @@ build.cmd            compile: build.cmd · build.cmd trace · build.cmd bench
 install.ps1          start at login · change the mode · uninstall
 docs/
   HOW_IT_WORKS.md    the code explained step by step
-  MEASUREMENTS.md    method, every result, predictions and mistakes
+  MEASUREMENTS.md    method, every result, and what went wrong
   GLOSSARY.md        the technical terms in plain words
   charts/ images/    pictures used on these pages
 benchmark/
