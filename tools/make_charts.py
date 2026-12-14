@@ -169,7 +169,7 @@ def hero():
     full = float(COPY["battery_full_charge"]) / 1000
     minutes = (full / 7.5 - full / (7.5 + d / 1000)) * 60
     tiles = [
-        ("12 KB", "the whole program", "one .exe, one C file", "no C runtime, no .NET", "#5ee08a"),
+        ("13 KB", "the whole program", "one .exe, one C file", "no C runtime, no .NET", "#5ee08a"),
         (f"{core:.2f}%", "of one CPU core", "avg mode, on battery", "measured for 60 s", "#5ee08a"),
         (f"~{d/1000:.2f} W", "for one redraw every 3 s", "GPU meter", f"{mw(d, se)} · 12 block pairs", "#7fb2ff"),
         (f"±{pkg_se:.0f} mW", "whole-chip meter noise", "too coarse to prove < 0.05 W", "the open question", "#ff7b72"),
@@ -338,7 +338,7 @@ def diagram():
     o.append(f'<rect x="34" y="{by}" width="{W-68}" height="158" rx="8" fill="#fafafa" stroke="#c8c8c8"/>')
     o.append(text(54, by + 28, "One thread, asleep in MsgWaitForMultipleObjectsEx(…, INFINITE, …) until Windows reports one of these:",
                   13.5, INK, weight="600"))
-    items = [("a battery answer", "default: the driver has a new status"), ("the 1-second timer", "avg mode only, and only on battery"),
+    items = [("a battery answer", "default: the driver has a new status"), ("the 1-second timer, or a click", "timer only on battery, not in default mode"),
              ("charger or display changed", "start or stop reading"), ("the tray area moved", "keep the number next to it"),
              ("theme or resolution changed", "pick the colour and size again"), ("Explorer restarted", "create the window again")]
     for k, (a, b) in enumerate(items):

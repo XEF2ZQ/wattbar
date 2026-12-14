@@ -158,6 +158,8 @@ So anybody's read seems to wake everybody who waits. Who triggered the answers o
 
 ## 7. The running program
 
+*Measured with version 1, before the click menu was added.*
+
 **Averaging mode, on battery, 60 seconds** (the copy in daily use, after 5.8 hours):
 
 | What | Value |

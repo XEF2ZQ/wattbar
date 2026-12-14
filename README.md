@@ -1,14 +1,14 @@
 <div align="center">
 
-<img src="docs/charts/0-hero.svg" alt="wattbar: battery drain in watts on the Windows 11 taskbar. 12 KB program, 0.05% of one CPU core, about 0.02 W" width="100%">
+<img src="docs/charts/0-hero.svg" alt="wattbar: battery drain in watts on the Windows 11 taskbar. 13 KB program, 0.05% of one CPU core, about 0.02 W" width="100%">
 
 <br>
 
 ![Platform](https://img.shields.io/badge/Windows%2011-x64-0078D4?logo=windows)
 ![Language](https://img.shields.io/badge/language-C-A8B9CC?logo=c&logoColor=white)
-![Size](https://img.shields.io/badge/exe-12%20KB-1E7B34)
+![Size](https://img.shields.io/badge/exe-13%20KB-1E7B34)
 ![Dependencies](https://img.shields.io/badge/dependencies-none-1E7B34)
-![Code](https://img.shields.io/badge/source-1%20file%20·%20464%20lines-6E40C9)
+![Code](https://img.shields.io/badge/source-1%20file%20·%20520%20lines-6E40C9)
 ![Admin](https://img.shields.io/badge/administrator%20rights-not%20needed-6E40C9)
 [![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial%20·%20CC%20BY--NC%204.0-555555)](COPYRIGHT.md)
 
@@ -29,7 +29,7 @@
 | **What is it?** | One number next to the clock, such as `6.7w`: the power leaving your battery right now. Lower means longer battery life |
 | **When does it show?** | Only **on battery**. While the laptop charges, the number disappears and wattbar stops reading |
 | **Where does the number come from?** | Straight from the **Windows battery driver**. No other program is needed |
-| **How big is it?** | **12 KB**. One C file, no libraries to install, not even the C runtime |
+| **How big is it?** | **13 KB**. One C file, no libraries to install, not even the C runtime |
 | **How much CPU does it use?** | **30 ms per minute**, or **0.05 % of one core** (averaging mode, on battery, measured for 60 s) |
 | **How much power does it use?** | Best estimate **about 0.02 W**, or roughly **2 minutes** out of a 9.7-hour charge. See [Results](#-results) |
 | **Honesty clause** | That power figure comes from the **GPU meter**. The meter for the whole chip is too noisy to confirm a change this small, so "less than 0.05 W" is **likely, not proven** |
@@ -56,7 +56,7 @@ cd wattbar
 powershell -ExecutionPolicy Bypass -File install.ps1 -Mode avg
 ```
 
-**3. Unplug the charger.** The number appears within a few seconds. If it doesn't, see [Troubleshooting](#-troubleshooting).
+**3. Unplug the charger.** The number appears within a few seconds. Click it to choose between 4-second averages and a new number every second. If it doesn't, see [Troubleshooting](#-troubleshooting).
 
 **To remove it,** run this and then delete the folder:
 
@@ -75,25 +75,29 @@ HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run
     wattbar = "C:\path\to\wattbar.exe" avg
 ```
 
-`-Uninstall` deletes that value. `-ExecutionPolicy Bypass` applies only to this one command; it lets PowerShell run a script that is not digitally signed. The script is about 35 lines, so read it first.
+The last word is the mode. Switching by click updates it. `-Uninstall` deletes the value. `-ExecutionPolicy Bypass` applies only to this one command; it lets PowerShell run a script that is not digitally signed. The script is about 35 lines, so read it first.
 
 Don't move the folder after installing, because the registry value contains its full path. If you do move it, run `install.ps1` again.
 </details>
 
 ---
 
-## 🎛️ Two ways to show the number
+## 🎛️ Click the number to switch
 
-| | 🟦 **Default mode** | 🟥 **Averaging mode** |
-|---|---|---|
-| **Command** | `install.ps1` | `install.ps1 -Mode avg` |
-| **Who decides when to read?** | The **battery driver**: wattbar sleeps until the driver has news | **wattbar**: a timer asks once per second |
-| **What you see** | The latest reading | The **average of the last 4 readings** |
-| **New number** | After 0.7 to 6.3 s in our test | Every 4 s |
-| **Wakes the CPU** | Less often | Every second |
-| **Best for** | The lowest possible overhead | A calmer, steadier number |
+**Left-click the number** and pick how you want it shown. A check mark shows the current choice, and wattbar remembers it for the next login.
 
-Both modes follow the **0.2 W rule**: the number is redrawn only when it has moved by at least 0.2 W. Small wobbles such as 6.7 → 6.8 → 6.7 are ignored, because [drawing is the expensive part](#1-redraws-are-what-the-power-meter-sees).
+<p align="center"><img src="docs/images/menu.png" width="287" alt="The menu above the number, with the entries Every second (checked) and 4-second average"></p>
+
+| | 🟦 **Every second** | 🟥 **4-second average** | ⬜ **When the driver has news** |
+|---|---|---|---|
+| **Set it with** | a click, or `-Mode 1` | a click, or `-Mode avg` | `install.ps1` without `-Mode` |
+| **Reads the battery** | once per second | once per second | when the driver reports: after 0.7 to 6.3 s in our test |
+| **What you see** | the latest reading | the average of the last 4 readings | the latest reading |
+| **Best for** | seeing changes at once | a calmer, steadier number | the lowest possible overhead |
+
+> **What does the switch itself cost?** Nothing while you don't touch it. Windows delivers a click as a message, so wattbar doesn't have to look for one. Counted over 40 quiet seconds, the versions with and without the menu both woke up **80 times**: twice per reading. Work happens only while the mouse is on the number or the menu is open.
+
+All modes follow the **0.2 W rule**: the number is redrawn only when it has moved by at least 0.2 W. Small wobbles such as 6.7 → 6.8 → 6.7 are ignored, because [drawing is the expensive part](#1-redraws-are-what-the-power-meter-sees).
 
 <p align="center"><img src="docs/charts/4-timeline.svg" width="100%" alt="One reading per second falling from 8.3 to 6.8 watts, and the stepped 4-second average that wattbar shows"></p>
 
@@ -147,6 +151,7 @@ The question was: **does showing the number cost more than 0.05 W?** A tool that
 - **One redraw every 3 seconds costs about 0.02 W** on the graphics chip: **22.5 ± 5.3 mW**, or **72 ± 17 mJ** for each redraw.
 - **Ten redraws per second cost 242 mW**, which is only about 24 mJ each. A likely reason: after a pause the graphics chip has to wake up first, and frequent redraws share that wake-up.
 - **So the cheapest redraw is the one you skip**, and that is why the 0.2 W rule exists.
+- **"1 per second" is not cheaper than "one every 3 seconds".** It only looks that way: the two bars differ by 7 ± 8 mW, which is within noise.
 - **Reading the battery did not show up on any meter,** even at 50 reads per second. Reading is CPU work, so the meter to look at is the whole-chip one: −1.6 ± 65.6 mW. wattbar reads 50 times less often.
 
 ### 2. The 0.2 W rule skips 22 to 57 % of the redraws
@@ -192,7 +197,7 @@ A read that comes 1 s after the previous one takes **0.67 ms** until the answer 
 | Setting | What it does | Why |
 |---|---|---|
 | `/O1` | Optimise for **small size** | The program sleeps nearly all the time, so speed hardly matters |
-| `/NODEFAULTLIB`, `/ENTRY:start`, `/Zl` | Leave out the **C runtime** and start at our own function | No `printf` or `malloc` is needed. Keeps the program at 12 KB |
+| `/NODEFAULTLIB`, `/ENTRY:start`, `/Zl` | Leave out the **C runtime** and start at our own function | No `printf` or `malloc` is needed. Keeps the program at 13 KB |
 | `/GS-`, `/Gs1000000` | No stack-protection helpers | Both need the C runtime |
 | `/W4 /WX` | Strict warnings, and every warning stops the build | Catches mistakes early |
 | `/MANIFEST:EMBED` | Puts [`wattbar.manifest`](src/wattbar.manifest) into the program | Tells Windows that it handles display scaling itself, and unlocks transparent child windows |
@@ -219,9 +224,9 @@ Good first experiments. After each one, run `.\wattbar.exe quit`, then `.\build.
 
 | Idea | Where | Level |
 |---|---|:---:|
-| Make the text bigger | `FONT_PT 9` in [`wattbar.c`](src/wattbar.c#L35) | 🟢 |
+| Make the text bigger | `FONT_PT 9` in [`wattbar.c`](src/wattbar.c#L38) | 🟢 |
 | Redraw at every 0.1 W | `REPAINT_STEP 2` → `1` | 🟢 |
-| Average over 10 s | `AVG_N 4` → `10` | 🟢 |
+| Average over 10 s | `AVG_N 4` → `10`, and the menu text in `choose_mode()` | 🟢 |
 | Show `W` instead of `w` | the line `g_text[n++] = L'w';` in `update()` | 🟢 |
 | Turn the number red above 15 W | `paint()`: each pixel is `0xAARRGGBB` | 🟡 |
 | Also show the charging power | `discharging()` and `active()` decide when to hide | 🟠 |
@@ -232,7 +237,7 @@ Good first experiments. After each one, run `.\wattbar.exe quit`, then `.\build.
 
 - **Tested on one laptop:** ASUS ROG Zephyrus G16 (GA605WI), Ryzen AI 9 HX 370, Radeon 890M, Windows 11 build 26300, at 100 % scaling.
 - **The energy tests ran with the charger plugged in.** A repeat on battery was too noisy to use, because the laptop was busy with other programs. Those results are [published too](benchmark/results).
-- **Not tested yet:** restarting Explorer, hiding in full screen, moving aside for new tray icons, switching to the light theme, changing the display scaling, the pause while the display is off, and the fixed-rate mode (`wattbar.exe 2`). The code is written to handle all of them, but nobody has watched it do so.
+- **Not tested yet:** restarting Explorer, hiding in full screen, moving aside for new tray icons, switching to the light theme, changing the display scaling, the pause while the display is off, and reading intervals other than one second (`wattbar.exe 5`). The code is written to handle all of them, but nobody has watched it do so.
 - **Only the first battery is read,** and only the main taskbar shows the number.
 - **It is not an official taskbar feature.** Windows 11 has no supported way to add text there. wattbar finds the taskbar by its internal window names, and a Windows update could change those.
 - **Memory can grow.** It used 1 MB shortly after starting and 10 MB about six hours later. By then Windows had loaded its accessibility libraries into the program, which is the likely reason.

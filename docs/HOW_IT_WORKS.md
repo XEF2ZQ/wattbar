@@ -27,9 +27,10 @@ wattbar is **event-driven** instead. It tells Windows which events it cares abou
 | Event | Who sends it | What wattbar does |
 |---|---|---|
 | The battery has a new status | the battery driver | work out the number, maybe draw it |
-| One second has passed *(averaging mode only)* | a Windows timer | ask for a fresh reading |
+| One second has passed *(not in the default mode)* | a Windows timer | ask for a fresh reading |
 | Charger plugged in or pulled out | Windows power management | stop or start reading |
 | Display turned on or off | Windows power management | stop or start reading |
+| You clicked the number | Windows | open the menu |
 | The tray area moved | the taskbar | move next to it |
 | Light or dark theme, or resolution changed | Windows | redraw with the right colour and size |
 | The taskbar was created again | Explorer | create the window again |
@@ -38,11 +39,11 @@ wattbar is **event-driven** instead. It tells Windows which events it cares abou
 
 ## 2. Starting up: `start()`
 
-➡️ [`start()`](../src/wattbar.c#L403)
+➡️ [`start()`](../src/wattbar.c#L457)
 
 A normal C program begins at `main()`. This one begins at `start()`, for a reason explained in [section 10](#10-life-without-the-c-runtime). It does the following, in order:
 
-1. **Read the command line.** Only the first character matters: `q` closes the running copy, `a` turns on averaging, and digits set a fixed reading interval in seconds.
+1. **Read the command line.** Only the first character matters: `q` closes the running copy, `a` turns on averaging, and digits set the seconds between readings.
 2. **Make sure only one copy runs.** It creates a *mutex*, an object that all programs of the same login can see by its name. If the name is already taken, another wattbar is running and this one exits.
 3. **Ask Windows for low-power treatment** ([section 11](#11-saving-power-on-purpose)).
 4. **Create a hidden window** that only receives messages.
@@ -55,7 +56,7 @@ A normal C program begins at `main()`. This one begins at `start()`, for a reaso
 
 ## 3. The main loop
 
-➡️ [the end of `start()`](../src/wattbar.c#L449)
+➡️ [the end of `start()`](../src/wattbar.c#L506)
 
 ```c
 for (;;) {
@@ -78,7 +79,7 @@ While it waits, the thread is not running at all. The processor can spend that t
 
 ### Opening the battery like a file
 
-➡️ [`bat_open()`](../src/wattbar.c#L267)
+➡️ [`bat_open()`](../src/wattbar.c#L272)
 
 In Windows, a device can be opened with the same function as a file: `CreateFileW`. You only need its path, which looks like `\\?\acpi#pnp0c0a#1#{72631e54-…}`. `CM_Get_Device_Interface_ListW` returns the paths of all devices of one kind, and the long number `kBattery` is the official ID of the kind "battery". wattbar uses the first one it finds.
 
@@ -86,7 +87,7 @@ The flag `FILE_FLAG_OVERLAPPED` is the important part. It makes requests **async
 
 ### Asking the question
 
-➡️ [`bat_arm()`](../src/wattbar.c#L286)
+➡️ [`bat_arm()`](../src/wattbar.c#L291)
 
 The battery driver needs two steps:
 
@@ -104,7 +105,7 @@ The second kind is the trick behind the default mode. The request stays open ins
 
 ### Receiving the answer
 
-➡️ [`bat_done()`](../src/wattbar.c#L316)
+➡️ [`bat_done()`](../src/wattbar.c#L321)
 
 The answer is a `BATTERY_STATUS` struct:
 
@@ -123,13 +124,13 @@ So `Rate = -6746` means that 6.746 W are leaving the battery. `bat_done()` remov
 
 ## 5. Averaging four readings
 
-➡️ [inside `bat_done()`](../src/wattbar.c#L339)
+➡️ [inside `bat_done()`](../src/wattbar.c#L344)
 
-In averaging mode, a timer asks for a fresh reading once per second. The readings are added up, and every fourth one produces an average:
+In averaging mode, a timer asks for a fresh reading once per second. The readings are added up, and every fourth one produces an average. `g_n` is the group size: 4 for averages and 1 for "every second", so both use the same code:
 
 ```c
 g_sum += mw;                                // add this reading
-if (++g_cnt < AVG_N && g_shown)             // fewer than 4 so far?
+if (++g_cnt < g_n && g_shown)               // fewer than 4 so far?
     show = FALSE;                           //   then keep the old number on screen
 else {
     g_mw = (g_sum + g_cnt / 2) / g_cnt;     // the average, rounded
@@ -150,7 +151,7 @@ Two details are worth learning from:
 
 ## 6. To draw or not to draw: `update()`
 
-➡️ [`update()`](../src/wattbar.c#L205)
+➡️ [`update()`](../src/wattbar.c#L210)
 
 `update()` turns milliwatts into tenths of a watt and then decides:
 
@@ -173,7 +174,7 @@ Then the number is turned into text by hand, digit by digit, because `sprintf` b
 
 ## 7. Drawing transparent text: `paint()`
 
-➡️ [`paint()`](../src/wattbar.c#L173)
+➡️ [`paint()`](../src/wattbar.c#L177)
 
 The text has smooth edges, and the taskbar must show through around them. That needs a picture with an **alpha channel**: each pixel stores not only red, green and blue, but also how *opaque* it is.
 
@@ -184,10 +185,10 @@ GDI, the old Windows drawing library, cannot write alpha. So `paint()` uses a tr
 
    | Taskbar | Formula | A half-covered pixel becomes |
    |---|---|---|
-   | dark, white text | `(p & 0xFF) * 0x01010101` | `0x80808080`: half opaque, white |
-   | light, black text | `(p & 0xFF) << 24` | `0x80000000`: half opaque, black |
+   | dark, white text | `(p & 0xFF) * 0x01010101 \| 0x01000000` | `0x81808080`: half opaque, white |
+   | light, black text | `(p & 0xFF) << 24 \| 0x01000000` | `0x81000000`: half opaque, black |
 
-   Multiplying by `0x01010101` copies one byte into all four. White at half opacity is stored as `0x80` and not `0xFF`, because Windows wants colours already multiplied by their opacity (*premultiplied alpha*).
+   Multiplying by `0x01010101` copies one byte into all four. White at half opacity is stored as `0x80` and not `0xFF`, because Windows wants colours already multiplied by their opacity (*premultiplied alpha*). The last part, `| 0x01000000`, makes the number [clickable](#the-click-menu-choose_mode).
 3. **Hand the picture to Windows** with `UpdateLayeredWindow`. From here the **DWM**, the part of Windows that puts all windows together into the final image, does the blending on the graphics chip.
 
 Step 3 is where the energy goes. The picture has only about 1,200 pixels, but the graphics chip has to wake up to show it: [about 72 mJ per redraw](MEASUREMENTS.md#4-results), when redraws are 3 seconds apart.
@@ -196,12 +197,12 @@ Step 3 is where the energy goes. The picture has only about 1,200 pixels, but th
 
 ## 8. Living inside the taskbar: `attach()`, `layout()`, `on_move()`
 
-➡️ [`attach()`](../src/wattbar.c#L247) · [`layout()`](../src/wattbar.c#L152) · [`on_move()`](../src/wattbar.c#L234)
+➡️ [`attach()`](../src/wattbar.c#L252) · [`layout()`](../src/wattbar.c#L156) · [`on_move()`](../src/wattbar.c#L239)
 
 The taskbar is a window too. Its internal name is `Shell_TrayWnd`, and the area with the clock and the icons is called `TrayNotifyWnd`. wattbar finds both by name and creates its own window as a **child** of the taskbar:
 
 ```c
-g_wnd = CreateWindowExW(WS_EX_LAYERED | WS_EX_TRANSPARENT | WS_EX_NOACTIVATE | WS_EX_NOPARENTNOTIFY,
+g_wnd = CreateWindowExW(WS_EX_LAYERED | WS_EX_NOACTIVATE | WS_EX_NOPARENTNOTIFY,
                         CLS_WND, NULL, WS_CHILD | WS_CLIPSIBLINGS, 0, 0, 1, 1, g_tray, ...);
 ```
 
@@ -209,10 +210,19 @@ g_wnd = CreateWindowExW(WS_EX_LAYERED | WS_EX_TRANSPARENT | WS_EX_NOACTIVATE | W
 |---|---|
 | `WS_CHILD` | lives inside the taskbar, and moves and hides together with it |
 | `WS_EX_LAYERED` | may be partly transparent |
-| `WS_EX_TRANSPARENT` | mouse clicks go through it, so you can still click the taskbar |
 | `WS_EX_NOACTIVATE` | never takes the keyboard focus away from your program |
 
 When the tray area gets wider, for example because a new icon appears, the number has to move left. Checking the position again and again would be polling, so wattbar asks for a notification with `SetWinEventHook`: *"call `on_move()` when something in the taskbar's thread changes its position"*.
+
+### The click menu: `choose_mode()`
+
+➡️ [`choose_mode()`](../src/wattbar.c#L396) · [`set_mode()`](../src/wattbar.c#L384) · [`remember()`](../src/wattbar.c#L371)
+
+Windows sends a `WM_LBUTTONDOWN` message when you click the number. `choose_mode()` then creates a menu, waits for your choice and destroys the menu again. `set_mode()` changes two variables, `g_readMs` and `g_n`, and `remember()` writes the choice into the start-up entry, so that it survives a restart.
+
+There is one trap. Windows gives a click on a **fully transparent** pixel to the window below, and most of the number's window is transparent. You would have to hit a digit exactly. So `paint()` gives every pixel an opacity of at least 1 out of 255: you can't see it, but you can click it.
+
+**What does waiting for a click cost?** Nothing: the main loop already waits for window messages. Two [test copies](../benchmark/results/2026-12-14/switch-wakeups.csv), one without and one with the menu, both woke up 80 times in 40 quiet seconds.
 
 > **Is this allowed?** It uses only public functions, but Microsoft doesn't promise that the internal names stay the same. A future Windows update could break it.
 
@@ -220,7 +230,7 @@ When the tray area gets wider, for example because a new icon appears, the numbe
 
 ## 9. When to sleep completely: `ctl_proc()`
 
-➡️ [`ctl_proc()`](../src/wattbar.c#L360)
+➡️ [`ctl_proc()`](../src/wattbar.c#L415)
 
 On AC power there is nothing to show, and with the display off there is nobody to look. `active()` combines the two:
 
@@ -248,7 +258,7 @@ A normal C program contains the **C runtime** (CRT): `printf`, `malloc`, and the
 
 The last row surprises most people. The program hardly calls `memset`, but the *compiler* adds calls to it on its own, for example for `WNDCLASSW wc = { 0 };`. Without a CRT, the linker then complains that `memset` is missing.
 
-The result is a 12 KB program that needs only five system libraries. Every Windows installation has them.
+The result is a 13 KB program that needs only five system libraries. Every Windows installation has them.
 
 ---
 

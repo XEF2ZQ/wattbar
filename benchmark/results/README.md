@@ -11,6 +11,7 @@ The output of the test programs, sorted by date. [`docs/MEASUREMENTS.md`](../../
 | `2026-12-11/math.txt` | charger | the time for averaging four numbers, plain C against SSE |
 | `2026-12-14/energy-battery.txt`, `.jsonl` | battery | the repeated energy tests, too noisy to use. The `.jsonl` file has one line per block |
 | `2026-12-14/probe-*.txt` | battery | output of `probe.exe sources`, `spacing` and `wait`, while wattbar was running in averaging mode |
+| `2026-12-14/switch-wakeups.csv` | battery | wake-ups in 40 s with and without the click menu, from `build.cmd trace` copies. Taskbar events are unrelated to the menu; each one causes about two more wake-ups |
 | `2026-12-14/running-copy.csv` | battery | CPU time, memory and threads of the copy in daily use |
 
 The logs of December 10 and 11 come from earlier versions of the test programs. They were changed afterwards (clearer names, CPU time per process, raw data output), but draw and read in the same way.

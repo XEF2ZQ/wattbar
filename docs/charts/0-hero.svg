@@ -11,7 +11,7 @@
 <rect x="1004" y="86" width="24" height="14" rx="3" fill="none" stroke="#c9d1e3" stroke-width="1.6"/><rect x="1007" y="89" width="12" height="8" fill="#c9d1e3"/><rect x="1029" y="90" width="2.5" height="6" fill="#c9d1e3"/>
 <text x="1050.0" y="100.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="16" fill="#c9d1e3" text-anchor="start" font-weight="normal" >10:21 PM</text>
 <rect x="56" y="190" width="256" height="150" rx="12" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12"/>
-<text x="76.0" y="248.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="44" fill="#5ee08a" text-anchor="start" font-weight="800" >12 KB</text>
+<text x="76.0" y="248.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="44" fill="#5ee08a" text-anchor="start" font-weight="800" >13 KB</text>
 <text x="76.0" y="276.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="15" fill="#ffffff" text-anchor="start" font-weight="600" >the whole program</text>
 <text x="76.0" y="297.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="14" fill="#c9d1e3" text-anchor="start" font-weight="normal" >one .exe, one C file</text>
 <text x="76.0" y="323.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#8b98b5" text-anchor="start" font-weight="normal" >no C runtime, no .NET</text>

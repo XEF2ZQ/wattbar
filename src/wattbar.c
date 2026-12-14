@@ -2,13 +2,16 @@
 //
 // New to this code? docs/HOW_IT_WORKS.md walks through it step by step.
 //
-// One thread, asleep in MsgWaitForMultipleObjectsEx. Two ways to get a number:
+// One thread, asleep in MsgWaitForMultipleObjectsEx. Three ways to get a number:
 //
 //   default  One "wait" request stays pending in the battery driver. The driver
 //            completes it when it has a new battery status, and only that wakes
 //            us. No timer, no polling.
-//   avg      A timer asks for a fresh reading every second; every 4th reading
-//            the mean of the 4 goes on screen.
+//   1        A timer asks for a fresh reading every second and shows it.
+//   avg      The same timer, but every 4th reading the mean of the 4 is shown.
+//
+// Clicking the number opens a menu to switch between "1" and "avg". Windows
+// delivers the click as a message, so waiting for it costs nothing.
 //
 // On AC power or with the display off there is nothing to show: no request is
 // queued, no timer runs, and Windows tells us when that changes.
@@ -21,8 +24,8 @@
 // and cfgmgr32. Build with build.cmd.
 //
 // Usage:  wattbar.exe          show each status the battery driver reports
+//         wattbar.exe 1        read every 1 s and show it (any number of seconds)
 //         wattbar.exe avg      read every 1 s, show the average of each 4 s
-//         wattbar.exe 2        like the default, plus a fresh read every 2 s
 //         wattbar.exe quit     close the running instance
 
 #define WIN32_LEAN_AND_MEAN
@@ -35,8 +38,8 @@
 #define FONT_PT  9     // the taskbar clock's size
 #define GAP_DIP  6     // space between the number and the tray, in 1/96 inch
 #define REPAINT_STEP 2 // redraw only when the value moves this many tenths of a watt
-#define AVG_MS   1000  // "avg" mode: one read per second...
-#define AVG_N    4     // ...shown as the mean of each 4 reads
+#define READ_MS  1000  // both modes in the click menu: one read per second...
+#define AVG_N    4     // ..."avg" shows the mean of each 4 reads
 #define CLS_CTL  L"wattbar.ctl"
 #define CLS_WND  L"wattbar.wnd"
 
@@ -63,9 +66,10 @@ static ULONG g_tag, g_tagIn = (ULONG)-1, g_tagOut;
 static BATTERY_WAIT_STATUS g_ws;
 static BATTERY_STATUS g_st, g_out;
 static BOOL g_have, g_fresh = TRUE, g_displayOn = TRUE, g_ac, g_trimmed;
-static UINT g_pollMs;
-static BOOL g_timer, g_avg;
-static UINT g_mw, g_sum, g_cnt;  // value to show (mW); avg mode running sum
+static UINT g_readMs;            // time between timer reads; 0 = wait for the driver
+static UINT g_n = 1;             // readings per number shown
+static BOOL g_timer;
+static UINT g_mw, g_sum, g_cnt;  // value to show (mW); running sum of the current group
 
 // drawing
 static HDC g_dc;
@@ -177,9 +181,11 @@ static void paint(void) {
     GdiFlush();
     // GDI drew white grayscale-antialiased text on black: every channel is the
     // glyph coverage. Turn it into premultiplied ARGB in the taskbar's text colour.
+    // Windows sends clicks on fully transparent pixels to the window below, so
+    // every pixel gets an opacity of at least 1/255: invisible, but clickable.
     DWORD *p = g_bits, *e = p + (size_t)g_w * g_h;
-    if (g_light) for (; p < e; p++) *p = (*p & 0xFF) << 24;
-    else         for (; p < e; p++) *p = (*p & 0xFF) * 0x01010101u;
+    if (g_light) for (; p < e; p++) *p = (*p & 0xFF) << 24 | 0x01000000;
+    else         for (; p < e; p++) *p = (*p & 0xFF) * 0x01010101u | 0x01000000;
 
     T(t_paint++);
     SIZE sz = { g_w, g_h };
@@ -190,10 +196,9 @@ static void paint(void) {
 }
 
 static void timer_sync(void) {
-    UINT ms = g_avg ? AVG_MS : g_pollMs;
-    BOOL want = ms && active() && discharging();
+    BOOL want = g_readMs && active() && discharging();
     if (want == g_timer) return;
-    if (want) SetCoalescableTimer(g_ctl, 1, ms, NULL, ms / 10);
+    if (want) SetCoalescableTimer(g_ctl, 1, g_readMs, NULL, g_readMs / 10);
     else KillTimer(g_ctl, 1);
     g_timer = want;
 }
@@ -249,7 +254,7 @@ static void attach(void) {
     g_tray = FindWindowW(L"Shell_TrayWnd", NULL);
     if (!g_tray) return;  // TaskbarCreated will call us again
     g_notify = FindWindowExW(g_tray, NULL, L"TrayNotifyWnd", NULL);
-    g_wnd = CreateWindowExW(WS_EX_LAYERED | WS_EX_TRANSPARENT | WS_EX_NOACTIVATE | WS_EX_NOPARENTNOTIFY,
+    g_wnd = CreateWindowExW(WS_EX_LAYERED | WS_EX_NOACTIVATE | WS_EX_NOPARENTNOTIFY,
                             CLS_WND, NULL, WS_CHILD | WS_CLIPSIBLINGS, 0, 0, 1, 1, g_tray, NULL, g_inst, NULL);
     if (!g_wnd) return;
     g_shown = FALSE;
@@ -295,8 +300,8 @@ static void bat_arm(void) {
         g_ws.PowerState = g_st.PowerState;
         if (g_fresh || !g_have) {
             g_ws.Timeout = 0;
-        } else if (g_avg && discharging()) {
-            g_op = OP_NONE;  // avg mode: reads come from the 1 s timer only
+        } else if (g_readMs && discharging()) {
+            g_op = OP_NONE;  // reads come from the timer only
             return;
         } else {
             g_ws.Timeout = (ULONG)-1;
@@ -336,12 +341,9 @@ static void bat_done(void) {
             if (discharging()) {
                 LONG r = (LONG)g_st.Rate;
                 UINT mw = (UINT)(r < 0 ? -r : r);
-                if (!g_avg) g_mw = mw;
-                else {
-                    g_sum += mw;
-                    if (++g_cnt < AVG_N && g_shown) show = FALSE;  // window not full yet
-                    else { g_mw = (g_sum + g_cnt / 2) / g_cnt; g_sum = g_cnt = 0; }
-                }
+                g_sum += mw;
+                if (++g_cnt < g_n && g_shown) show = FALSE;  // group not full yet
+                else { g_mw = (g_sum + g_cnt / 2) / g_cnt; g_sum = g_cnt = 0; }
             } else g_sum = g_cnt = 0;
             if (show) update();
             if (!g_trimmed) { g_trimmed = TRUE; SetProcessWorkingSetSize(GetCurrentProcess(), (SIZE_T)-1, (SIZE_T)-1); }
@@ -353,6 +355,59 @@ static void bat_done(void) {
         }
     }
     bat_arm();
+}
+
+// ------------------------------------------------------------------ switch --
+
+// Read now, replacing any pending wait.
+static void read_now(void) {
+    g_fresh = TRUE;
+    if (g_op == OP_STATUS) CancelIoEx(g_bat, &g_ov);  // bat_done() asks again
+    else bat_arm();
+}
+
+// Make the choice survive a restart: install.ps1 stored our command line under
+// the Run key, so replace the part after the quoted path. Not installed: no-op.
+static void remember(void) {
+    static const WCHAR key[] = L"Software\\Microsoft\\Windows\\CurrentVersion\\Run";
+    static WCHAR v[1024];
+    DWORD cb = sizeof v - 8 * sizeof(WCHAR);
+    if (RegGetValueW(HKEY_CURRENT_USER, key, L"wattbar", RRF_RT_REG_SZ, NULL, v, &cb) != ERROR_SUCCESS || v[0] != L'"') return;
+    WCHAR *p = v + 1;
+    while (*p && *p != L'"') p++;
+    if (!*p++) return;
+    const WCHAR *a = g_n == 1 ? L" 1" : L" avg";
+    while ((*p = *a++) != 0) p++;
+    RegSetKeyValueW(HKEY_CURRENT_USER, key, L"wattbar", REG_SZ, v, (DWORD)((p + 1 - v) * sizeof(WCHAR)));
+}
+
+static void set_mode(UINT n) {
+    if (g_readMs == READ_MS && g_n == n) return;
+    if (g_timer) { KillTimer(g_ctl, 1); g_timer = FALSE; }
+    g_readMs = READ_MS;
+    g_n = n;
+    g_sum = g_cnt = 0;
+    timer_sync();
+    read_now();
+    remember();
+}
+
+// The menu exists only while it is open.
+static void choose_mode(void) {
+    HMENU m = CreatePopupMenu();
+    RECT r;
+    if (!m || !GetWindowRect(g_wnd, &r)) return;
+    BOOL timed = g_readMs == READ_MS;
+    AppendMenuW(m, MF_STRING | (timed && g_n == 1 ? MF_CHECKED : 0), 1, L"Every second");
+    AppendMenuW(m, MF_STRING | (timed && g_n == AVG_N ? MF_CHECKED : 0), AVG_N, L"4-second average");
+    SetForegroundWindow(g_ctl);  // otherwise a click elsewhere would not close it
+    UINT n = (UINT)TrackPopupMenuEx(m, TPM_RETURNCMD | TPM_NONOTIFY | TPM_BOTTOMALIGN | TPM_RIGHTALIGN, r.right, r.top, g_ctl, NULL);
+    DestroyMenu(m);
+    // A click that closes the menu is also delivered to the window under the
+    // mouse. If that is the number, drop it, or the menu would open again.
+    MSG msg;
+    while (PeekMessageW(&msg, g_wnd, WM_LBUTTONDOWN, WM_LBUTTONDOWN, PM_REMOVE)) {}
+    if (n) set_mode(n);
 }
 
 // ---------------------------------------------------------------- windows --
@@ -379,20 +434,19 @@ static LRESULT CALLBACK ctl_proc(HWND h, UINT m, WPARAM w, LPARAM l) {
         g_dirty = TRUE;
         update();
         return 0;
-    case WM_TIMER:  // fixed-rate read (avg or poll mode): an immediate read instead of any pending wait
-        g_fresh = TRUE;
-        if (g_op == OP_STATUS) CancelIoEx(g_bat, &g_ov);
-        else bat_arm();
+    case WM_TIMER:
+        read_now();
         return 0;
     case WM_CLOSE:
-        PostQuitMessage(0);
-        return 0;
+        detach();
+        ExitProcess(0);  // not PostQuitMessage: an open menu would swallow it
     }
     return DefWindowProcW(h, m, w, l);
 }
 
 static LRESULT CALLBACK wnd_proc(HWND h, UINT m, WPARAM w, LPARAM l) {
-    if (m == WM_NCHITTEST) return HTTRANSPARENT;
+    if (m == WM_MOUSEACTIVATE) return MA_NOACTIVATE;
+    if (m == WM_LBUTTONDOWN) { choose_mode(); return 0; }
     if (m == WM_DESTROY && h == g_wnd) {  // taskbar went away (explorer restart)
         g_wnd = NULL;
         if (g_hook) { UnhookWinEvent(g_hook); g_hook = NULL; }
@@ -403,7 +457,7 @@ static LRESULT CALLBACK wnd_proc(HWND h, UINT m, WPARAM w, LPARAM l) {
 void __stdcall start(void) {
     g_inst = GetModuleHandleW(NULL);
 
-    // argument: "quit", "avg" or a refresh period in seconds
+    // argument: "quit", "avg" or the seconds between readings
     LPCWSTR c = GetCommandLineW();
     if (*c == L'"') { c++; while (*c && *c != L'"') c++; if (*c) c++; }
     else while (*c > L' ') c++;
@@ -413,9 +467,11 @@ void __stdcall start(void) {
         if (o) PostMessageW(o, WM_CLOSE, 0, 0);
         ExitProcess(0);
     }
-    if ((*c | 0x20) == L'a') g_avg = TRUE;
-    while (*c >= L'0' && *c <= L'9' && g_pollMs < 100000) g_pollMs = g_pollMs * 10 + (UINT)(*c++ - L'0');
-    g_pollMs *= 1000;
+    if ((*c | 0x20) == L'a') { g_readMs = READ_MS; g_n = AVG_N; }
+    else {
+        while (*c >= L'0' && *c <= L'9' && g_readMs < 100000) g_readMs = g_readMs * 10 + (UINT)(*c++ - L'0');
+        g_readMs *= 1000;
+    }
 
     CreateMutexW(NULL, FALSE, L"Local\\wattbar");
     if (GetLastError() == ERROR_ALREADY_EXISTS) ExitProcess(0);
@@ -433,6 +489,7 @@ void __stdcall start(void) {
     RegisterClassW(&wc);
     wc.lpfnWndProc = wnd_proc;
     wc.lpszClassName = CLS_WND;
+    wc.hCursor = LoadCursorW(NULL, (LPCWSTR)IDC_ARROW);
     RegisterClassW(&wc);
 
     // Hidden top-level window: receives TaskbarCreated, theme and power broadcasts.
@@ -452,7 +509,6 @@ void __stdcall start(void) {
         if (r == WAIT_OBJECT_0 && g_ov.hEvent) bat_done();
         MSG msg;
         while (PeekMessageW(&msg, NULL, 0, 0, PM_REMOVE)) {
-            if (msg.message == WM_QUIT) { detach(); ExitProcess(0); }
             T(t_msg++);
             T(t_lastmsg = (int)msg.message);
             DispatchMessageW(&msg);

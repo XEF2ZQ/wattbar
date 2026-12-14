@@ -1,6 +1,7 @@
 # Start wattbar at every login (current user only, no administrator rights) and start it now.
 #
 #   powershell -ExecutionPolicy Bypass -File install.ps1             show each report from the battery driver
+#   powershell -ExecutionPolicy Bypass -File install.ps1 -Mode 1     read and show every 1 s
 #   powershell -ExecutionPolicy Bypass -File install.ps1 -Mode avg   read every 1 s, show 4 s averages
 #   powershell -ExecutionPolicy Bypass -File install.ps1 -Uninstall  close it and remove it from startup
 #
